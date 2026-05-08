@@ -1,7 +1,7 @@
 let you
-let yourScore
+let yourScore = 0
 let opponent
-let opponentScore
+let opponentScore = 0
 
 let choices = ["rock", "paper", "scissors"]
 
