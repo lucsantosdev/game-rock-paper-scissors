@@ -1,31 +1,321 @@
+:root {
+    --bg-main: #f4f1ea;
+    --bg-card: #fffdf7;
+    --text-main: #1f2733;
+    --text-soft: #536075;
+    --accent: #d96b1f;
+    --accent-strong: #b94f0a;
+    --line: #eadfcd;
+    --shadow: 0 14px 30px rgba(26, 35, 50, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px 0;
+    font-family: "Manrope", sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 15% 12%, rgba(217, 107, 31, 0.2), transparent 38%),
+        radial-gradient(circle at 88% 86%, rgba(58, 120, 103, 0.2), transparent 35%),
+        linear-gradient(160deg, #f6f2e9, #efe7d7 58%, #f8f4ed);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(1px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.bg-shape-one {
+    width: 280px;
+    height: 280px;
+    background: rgba(217, 107, 31, 0.13);
+    top: -80px;
+    right: -30px;
+}
+
+.bg-shape-two {
+    width: 360px;
+    height: 360px;
+    background: rgba(71, 146, 126, 0.12);
+    bottom: -160px;
+    left: -80px;
+}
+
+.hero {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+    animation: rise 700ms ease-out;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14rem;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+}
+
+h1 {
+    margin: 8px 0 10px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+    letter-spacing: 0.05rem;
+    line-height: 0.96;
+}
+
+.subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+main {
+    max-width: 1080px;
+    margin: 26px auto 0;
+}
+
+.game-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    animation: rise 850ms ease-out;
+}
+
+.section-title {
+    margin: 0 0 16px;
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.04rem;
+    font-size: 2rem;
     text-align: center;
 }
 
-#opponent-choice  {
-    width: 240px;
-    height: 240px;
-    /* background-color: cyan; */
-    margin-top: 10px;
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
-#your-choice  {
-    width: 240px;
-    height: 240px;
-    /* background-color: yellow; */
-    margin-top: 10px;
+.score-box {
+    background: #fbf5e6;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+}
+
+.score-box h3 {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+}
+
+.score-box span {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--accent-strong);
+}
+
+.battle-zone {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.choice-slot {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+}
+
+.choice-slot h4 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+}
+
+#opponent-choice,
+#your-choice {
+    width: min(240px, 100%);
+    height: min(240px, 100%);
+    object-fit: contain;
+}
+
+.picker-label {
+    margin: 8px 0;
+    text-align: center;
+    color: var(--text-soft);
+    font-weight: 700;
 }
 
 #choices {
-    width: 240px;
-    height: 80px;
-    /* background-color: green; */
+    display: grid;
+    grid-template-columns: repeat(3, minmax(78px, 1fr));
+    gap: 12px;
+    max-width: 420px;
     margin: 0 auto;
-    margin-top: 10px;
 }
 
 #choices img {
-    width: 80px;
-    height: 80px;
+    width: 100%;
+    max-width: 110px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+#choices img:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: #d9b284;
+    box-shadow: 0 10px 24px rgba(49, 34, 16, 0.15);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.info-card {
+    background: rgba(255, 253, 247, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    animation: rise 1s ease-out;
+}
+
+.info-card h2 {
+    margin: 0 0 10px;
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.03rem;
+    font-size: 1.7rem;
+}
+
+.info-card p,
+.info-card li {
+    color: var(--text-soft);
+    line-height: 1.6;
+}
+
+.info-card ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+footer {
+    margin-top: 22px;
+    background: #1f2733;
+    color: #e9edf4;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+footer p {
+    margin: 0 0 12px;
+}
+
+footer p a {
+    color: #ffd18f;
+    text-decoration: none;
+    font-weight: 800;
+    border-bottom: 2px solid transparent;
+    transition: color 180ms ease, border-color 180ms ease;
+}
+
+footer p a:hover,
+footer p a:focus-visible {
+    color: #fff3da;
+    border-color: #fff3da;
+    outline: none;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    color: #f9f1dd;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid rgba(249, 241, 221, 0.36);
+    border-radius: 999px;
+    padding: 8px 14px;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.social-links a:hover {
+    background: #f9f1dd;
+    color: #1f2733;
+    border-color: #f9f1dd;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 860px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .battle-zone {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding-top: 20px;
+    }
+
+    .game-card,
+    .info-card {
+        border-radius: 16px;
+    }
+
+    #choices {
+        max-width: 100%;
+        gap: 8px;
+    }
+
+    .score-box span {
+        font-size: 1.8rem;
+    }
 }

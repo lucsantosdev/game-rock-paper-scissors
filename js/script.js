@@ -10,7 +10,7 @@ window.onload = function() {
         // <img id="rock" src="rock.png">
         let choice = document.createElement("img")
         choice.id = choices[i]
-        choice.src = "../assets/" + choices[i] + ".png"
+        choice.src = "assets/" + choices[i] + ".png"
         choice.addEventListener("click", selectChoice)
         document.getElementById("choices").append(choice)
     }
@@ -18,11 +18,11 @@ window.onload = function() {
 
 function selectChoice() {
     you = this.id
-    document.getElementById("your-choice").src = "../assets/" + you + ".png"
+    document.getElementById("your-choice").src = "assets/" + you + ".png"
 
     //random for opponent
     opponent = choices[Math.floor(Math.random() * 3)] // 0- .9999 * 3 = 0 - 2.9999
-    document.getElementById("opponent-choice").src = "../assets/" + opponent + ".png"
+    document.getElementById("opponent-choice").src = "assets/" + opponent + ".png"
 
     // check who wins
     if (you == opponent) {

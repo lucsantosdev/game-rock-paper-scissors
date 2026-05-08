@@ -3,17 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"> 
     <title>Rock, Paper & Scissors by @lucsantosdev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="bg-shape bg-shape-one"></div>
+    <div class="bg-shape bg-shape-two"></div>
 
-    <h2>Opponent Score: <span id="opponent-score">0</span></h2>
-    <img src="" alt="" id="opponent-choice">
-    <br>
-    <img src="" alt="" id="your-choice">
-    <div id="choices"></div>
-    <h2>Your Score: <span id="your-score">0</span></h2>
+    <header class="hero">
+        <p class="eyebrow">Classic Hand Game</p>
+        <h1>Rock, Paper & Scissors Arena</h1>
+        <p class="subtitle">Challenge the opponent, test your instincts, and learn the culture behind one of the most famous games in the world.</p>
+    </header>
+
+    <main>
+        <section class="game-card">
+            <h2 class="section-title">Play Now</h2>
+            <div class="scoreboard">
+                <article class="score-box">
+                    <h3>Opponent Score</h3>
+                    <span id="opponent-score">0</span>
+                </article>
+                <article class="score-box">
+                    <h3>Your Score</h3>
+                    <span id="your-score">0</span>
+                </article>
+            </div>
+
+            <div class="battle-zone">
+                <div class="choice-slot">
+                    <h4>Opponent</h4>
+                    <img src="assets/rock.png" alt="Opponent choice" id="opponent-choice">
+                </div>
+                <div class="choice-slot">
+                    <h4>You</h4>
+                    <img src="assets/rock.png" alt="Your choice" id="your-choice">
+                </div>
+            </div>
+
+            <p class="picker-label">Choose your move:</p>
+            <div id="choices"></div>
+        </section>
+
+        <section class="info-grid">
+            <article class="info-card" id="how-to-play">
+                <h2>How To Play</h2>
+                <p>Each round, both players select one symbol at the same time.</p>
+                <ul>
+                    <li>Rock beats Scissors</li>
+                    <li>Scissors beats Paper</li>
+                    <li>Paper beats Rock</li>
+                </ul>
+                <p>If both choose the same symbol, it is a tie.</p>
+            </article>
+
+            <article class="info-card" id="history">
+                <h2>History</h2>
+                <p>Rock, Paper, Scissors has ancient roots and is believed to have originated in China before spreading to Japan, where a version called jan-ken became popular.</p>
+                <p>From there, it traveled worldwide and became a fun, fast way to settle decisions and competitions.</p>
+            </article>
+
+            <article class="info-card" id="strategies">
+                <h2>Strategies</h2>
+                <ul>
+                    <li>Observe patterns: many players unconsciously repeat moves.</li>
+                    <li>Mix your choices to stay unpredictable.</li>
+                    <li>Use psychology: after losing, players often switch in a pattern.</li>
+                    <li>Reset your rhythm every few rounds to avoid being read.</li>
+                </ul>
+            </article>
+
+            <article class="info-card" id="tournaments">
+                <h2>Tournaments</h2>
+                <p>Rock, Paper, Scissors has professional competitions in several countries, including national and world championship events.</p>
+                <p>These tournaments combine probability, behavior reading, and tournament stamina.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed by <a href="http://github.com/lucsantosdev" target="_blank" rel="noopener noreferrer">@lucsantosdev</a></p>
+        <nav aria-label="Developer social links" class="social-links">
+            <a href="https://www.linkedin.com/in/lucsantosdev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/lucsantosdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="mailto:lucsantosdev@gmail.com">Email</a>
+            <a href="https://ko-fi.com/lucsantosdev" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+        </nav>
+    </footer>
     
     <script src="js/script.js"></script>
 </body>
